@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Allows local LAN / Wi-Fi Direct HTTP streaming between the room host and guest devices.
+    SYVRA Music is an offline-first app and does not connect to external cloud servers.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
