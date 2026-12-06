@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
@@ -46,6 +47,7 @@ class PlayerController(
     private var activeQueue: MutableList<Song> = mutableListOf()
 
     var onTrackTransitionCompleted: (() -> Unit)? = null
+    var onPlaybackError: ((String) -> Unit)? = null
     var onHostPlaybackChanged: ((song: Song?, isPlaying: Boolean, positionMs: Long, speed: Float) -> Unit)? = null
 
     private val _state = MutableStateFlow(PlaybackUiState())
@@ -330,6 +332,10 @@ class PlayerController(
             }
             syncStateFromPlayer()
             notifyHostEvent()
+        }
+
+        override fun onPlayerError(error: PlaybackException) {
+            onPlaybackError?.invoke("Stream unavailable—try another station")
         }
 
         override fun onPlaybackStateChanged(playbackState: Int) {

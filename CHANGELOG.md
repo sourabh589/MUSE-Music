@@ -1,3 +1,9 @@
+## [1.3.2] - 2026-12-06
+### Changed & Added
+- **Normal Song Timeline:** Replaced the animated waveform timeline with a clean, standard Material 3 progress slider for distraction-free, zero-overhead seeking.
+- **More Indian Hindi Radio Channels:** Added curated Indian Hindi, Bollywood, AIR FM, Romantic, Bhakti, and Indian Lo-Fi channels plus `countrycode=IN` Radio Browser filtering.
+- **GitHub Update Check Connected:** Connected Settings -> App Updates to `sourabh589/MUSE-Music` releases.
+
 ## [1.3.1] - 2026-12-05
 ### Changed
 - **Rebranded App to MUSE (*Music, Made Yours.*):**

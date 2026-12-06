@@ -244,6 +244,7 @@ class SyvraViewModel(application: Application) : AndroidViewModel(application) {
     init {
         playerController.connect()
         playerController.onTrackTransitionCompleted = { sleepTimerManager.onTrackEnded() }
+        playerController.onPlaybackError = { msg -> _statusBanner.value = msg }
         playerController.onHostPlaybackChanged = { song, isPlaying, positionMs, speed ->
             musicRoomManager.onHostPlaybackChanged(song, isPlaying, positionMs, speed)
         }
@@ -593,7 +594,7 @@ class SyvraViewModel(application: Application) : AndroidViewModel(application) {
 
     fun checkForAppUpdates() {
         viewModelScope.launch {
-            val res = UpdateChecker.checkForUpdates()
+            val res = UpdateChecker.checkForUpdates("sourabh589/MUSE-Music")
             _statusBanner.value = res.message
         }
     }
